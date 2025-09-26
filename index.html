@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giannone Foods - Site em Construção</title>
+    <meta name="description" content="Giannone Foods - Especializada na importação e distribuição de produtos de alta qualidade. Site em construção.">
+    <meta property="og:title" content="Giannone Foods - Site em Construção">
+    <meta property="og:description" content="Especializada na importação e distribuição de produtos de alta qualidade. Em breve, nosso site estará pronto com nosso catálogo completo.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5832;
+            --primary-foreground: #ffffff;
+            --background: #fafafa;
+            --foreground: #171717;
+            --muted-foreground: #737373;
+            --card: #f5f5f5;
+            --card-border: #d4d4d8;
+            --construction-orange: #fb923c;
+            --construction-red: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        /* Background decoration */
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--background) 0%, #f0f0f0 50%, var(--background) 100%);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Logo */
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            max-height: 8rem;
+            width: auto;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.1));
+        }
+
+        .logo-divider {
+            width: 6rem;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--construction-orange) 50%, var(--primary) 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Construction icons */
+        .construction-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .icon {
+            width: 2rem;
+            height: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        .icon:nth-child(1) { animation-delay: 0s; color: var(--construction-orange); }
+        .icon:nth-child(2) { animation-delay: 0.5s; color: var(--construction-red); }
+        .icon:nth-child(3) { animation-delay: 1s; color: var(--primary); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .icon.spin {
+            animation: spin 3s linear infinite;
+        }
+
+        /* Typography */
+        .main-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .main-title .highlight {
+            color: var(--primary);
+        }
+
+        .sub-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+        }
+
+        .sub-title .highlight-red {
+            color: var(--construction-red);
+        }
+
+        /* Description */
+        .description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .description p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            line-height: 1.6;
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+        }
+
+        .description .highlight {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Coming soon badge */
+        .coming-soon {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background-color: rgba(45, 88, 50, 0.1);
+            border: 1px solid rgba(45, 88, 50, 0.2);
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Contact section */
+        .contact-info {
+            background-color: rgba(245, 245, 245, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            max-width: 400px;
+            margin: 2rem auto 0;
+        }
+
+        .contact-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--foreground);
+        }
+
+        .contact-email {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .contact-email:hover {
+            color: rgba(45, 88, 50, 0.8);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 212, 216, 0.5);
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .decoration:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 1rem;
+            height: 1rem;
+            background-color: var(--primary);
+            animation-delay: 0s;
+        }
+
+        .decoration:nth-child(2) {
+            top: 20%;
+            right: 20%;
+            width: 0.75rem;
+            height: 0.75rem;
+            background-color: var(--construction-red);
+            animation-delay: 1s;
+        }
+
+        .decoration:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: var(--construction-orange);
+            animation-delay: 2s;
+        }
+
+        .decoration:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--primary);
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+            }
+            
+            .construction-icons {
+                gap: 1rem;
+            }
+            
+            .contact-info {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Decorative elements -->
+        <div class="decoration"></div>
+        <div class="decoration"></div>
+        <div class="decoration"></div>
+        <div class="decoration"></div>
+
+        <div class="content-wrapper">
+            <!-- Logo Section -->
+            <div class="logo-container">
+                <img src="data:image/png;base64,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..." alt="Giannone Foods - Sabores Italianos Autênticos" class="logo">
+                <div class="logo-divider"></div>
+            </div>
+
+            <!-- Construction Icons -->
+            <div class="construction-icons">
+                <!-- Hard Hat -->
+                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 7.5V9C15 10.66 13.66 12 12 12C10.34 12 9 10.66 9 9V7.5L3 7V9C3 10.66 4.34 12 6 12H7V22H17V12H18C19.66 12 21 10.66 21 9Z"/>
+                </svg>
+                
+                <!-- Hammer -->
+                <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M2 20H10V18H8.5C7.1 18 6 16.9 6 15.5S7.1 13 8.5 13H10V11H2V20ZM13.5 13C14.9 13 16 14.1 16 15.5S14.9 18 13.5 18H12V20H20V11H12V13H13.5ZM6 8C6 9.1 6.9 10 8 10S10 9.1 10 8 9.1 6 8 6 6 6.9 6 8ZM14 8C14 9.1 14.9 10 16 10S18 9.1 18 8 17.1 6 16 6 14 6.9 14 8Z"/>
+                </svg>
+                
+                <!-- Settings/Gear -->
+                <svg class="icon spin" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.22,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.22,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+                </svg>
+            </div>
+
+            <!-- Main Content -->
+            <h1 class="main-title">
+                Site em <span class="highlight">Construção</span>
+            </h1>
+            
+            <h2 class="sub-title">
+                Under <span class="highlight-red">Construction</span>
+            </h2>
+
+            <!-- Description -->
+            <div class="description">
+                <p>
+                    Especializados na <span class="highlight">importação e distribuição</span> de produtos de alta qualidade.
+                    Em breve, nosso site estará pronto com nosso catálogo completo de produtos.
+                </p>
+                
+                <p>
+                    Specialized in <span class="highlight">importing and distributing</span> high-quality products.
+                    Soon, our website will be ready with our complete product catalog.
+                </p>
+            </div>
+
+            <!-- Coming Soon Badge -->
+            <div class="coming-soon">
+                🚧 Em Breve • Coming Soon 🚧
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3 class="contact-title">
+                    Entre em Contato • Get in Touch
+                </h3>
+                <a href="mailto:contato@giannonefoods.com.br" class="contact-email">
+                    contato@giannonefoods.com.br
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>© 2024 Giannone Foods. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
